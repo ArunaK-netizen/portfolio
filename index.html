@@ -165,7 +165,7 @@ a:focus-visible,summary:focus-visible{outline:1px solid var(--ink);outline-offse
 <h2 class="pkt"><span>A5 5A 01</span> <b>Work</b> <span>F3 7C C7 BE</span></h2>
 <div>
   <details class="row">
-    <summary class="head"><span class="t">SyncStore</span><span class="d m">Next.js, React Native</span><span class="s">Point of sale and workforce platform for retail stores. Staff bill from a phone, owners run the store from a web dashboard, both in real-time sync.</span></summary>
+    <summary class="head"><span class="t">SyncStore <i data-downloads="ArunaK-netizen/SyncStore">— 378 downloads</i></span><span class="d m">Next.js, React Native</span><span class="s">Point of sale and workforce platform for retail stores. Staff bill from a phone, owners run the store from a web dashboard, both in real-time sync.</span></summary>
     <div class="body">
       <ul>
         <li>Mobile checkout with multiple payment types, dynamic tax and receipts</li>
@@ -173,11 +173,11 @@ a:focus-visible,summary:focus-visible{outline:1px solid var(--ink);outline-offse
         <li>Android releases built and published by GitHub Actions and Expo EAS</li>
       </ul>
       <p class="m mute">TypeScript, Next.js 16, React Native, Firestore, GitHub Actions</p>
-      <p class="links"><a href="https://rookieenough.github.io/Orion-Data/redirect.html?id=parttime" target="_blank" rel="noopener">Live app</a><a href="https://github.com/ArunaK-netizen/SyncStore" target="_blank" rel="noopener">Code</a></p>
+      <p class="links"><a href="https://rookieenough.github.io/Orion-Data/redirect.html?id=parttime" target="_blank" rel="noopener">Live app</a><a href="https://github.com/ArunaK-netizen/SyncStore" target="_blank" rel="noopener">Code</a><a href="https://github.com/ArunaK-netizen/SyncStore/releases" target="_blank" rel="noopener">Releases</a></p>
     </div>
   </details>
   <details class="row">
-    <summary class="head"><span class="t">CMF Watch Client</span><span class="d m">Python, Kotlin</span><span class="s">An open-source client for CMF by Nothing smartwatches. I reverse-engineered the watch’s Bluetooth protocol and built a library, a CLI and an Android app on it.</span></summary>
+    <summary class="head"><span class="t">CMF Watch Client <i data-downloads="ArunaK-netizen/cmf_watch_client">— 221 downloads</i></span><span class="d m">Python, Kotlin</span><span class="s">An open-source client for CMF by Nothing smartwatches. I reverse-engineered the watch’s Bluetooth protocol and built a library, a CLI and an Android app on it.</span></summary>
     <div class="body">
       <ul>
         <li>SHA-256 key derivation and AES-128-CBC session encryption</li>
@@ -185,7 +185,7 @@ a:focus-visible,summary:focus-visible{outline:1px solid var(--ink);outline-offse
         <li>Decoders for steps, heart rate, sleep and workouts, covered by pytest</li>
       </ul>
       <p class="m mute">Python asyncio, Bleak, Pydantic, Kotlin, Jetpack Compose</p>
-      <p class="links"><p class="links"><a href="https://rookieenough.github.io/Orion-Data/app/?id=cmf-companion" target="_blank" rel="noopener">Live app</a><a href="https://github.com/ArunaK-netizen/cmf_watch_client" target="_blank" rel="noopener">Code</a></p>
+      <p class="links"><a href="https://rookieenough.github.io/Orion-Data/app/?id=cmf-companion" target="_blank" rel="noopener">Live app</a><a href="https://github.com/ArunaK-netizen/cmf_watch_client" target="_blank" rel="noopener">Code</a><a href="https://github.com/ArunaK-netizen/cmf_watch_client/releases" target="_blank" rel="noopener">Releases</a></p>
     </div>
   </details>
   <details class="row">
@@ -378,6 +378,36 @@ a:focus-visible,summary:focus-visible{outline:1px solid var(--ink);outline-offse
     } catch (e) {}
   }
   tick(); setInterval(tick, 30000);
+
+  if (window.fetch) {
+    [].slice.call(document.querySelectorAll("[data-downloads]")).forEach(function(el){
+      var repo = el.getAttribute("data-downloads");
+      function setCount(val){
+        el.textContent = "\u2014 " + val + " downloads";
+      }
+      fetch("https://img.shields.io/github/downloads/" + repo + "/total.json")
+        .then(function(r){ if (!r.ok) throw new Error(); return r.json(); })
+        .then(function(d){
+          if (d && d.message && /^\d/.test(d.message)) {
+            setCount(d.message);
+          } else {
+            throw new Error();
+          }
+        })
+        .catch(function(){
+          fetch("https://api.github.com/repos/" + repo + "/releases?per_page=100")
+            .then(function(r){ if (!r.ok) throw new Error(); return r.json(); })
+            .then(function(rels){
+              if (!Array.isArray(rels)) return;
+              var total = rels.reduce(function(sum, rel){
+                return sum + (rel.assets || []).reduce(function(a, f){ return a + (f.download_count || 0); }, 0);
+              }, 0);
+              if (total > 0) setCount(total.toLocaleString("en-US"));
+            })
+            .catch(function(){});
+        });
+    });
+  }
 })();
 
 </script>
